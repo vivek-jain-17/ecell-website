@@ -1,11 +1,27 @@
-//return ke niche jo section hai jisko className diya hai, uske andar jo bhi banana hai banao
-//use sadha css for styling its in the styles folder home.css karke
-//make sure you do not change ANYTHING other than these 2 files
-//Ha aur class ke badle className likho, welcome to react
+
 export default function HomeSection() {
   return (
     <section className="home">
-      <div>Do your thing here</div>
+      <header> 
+   <ul>
+    <li><a href="#">HOME</a></li> 
+    <li><a href="#">ABOUT</a>
+    </li><li><a href="#">EVENT</a></li> 
+    <li><a href="#">SPEAKERS</a></li>
+    <li><a href="#">CONTACT US</a></li> 
+   </ul>
+  </header> 
+  <div className="scroll">
+  <span class="dot"></span>
+  <span class="dot1"></span>
+  </div>
+  <div className="text">
+    <h1>E-CELL RGIT</h1>
+    <h3>Entrepreneurship Cell, Rajiv Gandhi Institute of Technology</h3>
+    <br></br>
+    <h6>Specifically aiming at creating a sustainable and a healthy start-up enviornment for students into Entrepreneurship. From imparting quality guidance to conducting various events and seminars, the Entrepreneurship Cell sows the seeds of Entrepreneurship in the young minds.</h6>
+    <button name="submit" onclick="#"className="butt"><span> Know More </span></button>
+  </div>
     </section>
   );
 }
