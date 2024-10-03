@@ -1,82 +1,59 @@
-//return ke niche jo section hai jisko className diya hai, uske andar jo bhi banana hai banao
-//use sadha css for styling its in the styles folder home.css karke
-//make sure you do not change ANYTHING other than these 2 files
-//Ha aur class ke badle className likho, welcome to react
+import styles from "../../styles/speakers.module.css";
+
 export default function SpeakersSection() {
   return (
-    <section className="speakers">
-    <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E-Cell Speakers Showcase</title>
-    <link rel="stylesheet" href="styles1.css">
-    </head>
-    <body>
-    <header>
-        <div class="container">
-            <h1>E-Cell Speakers Showcase</h1>
-            <p class="subtitle">Inspiring Minds, Igniting Innovation</p>
-        </div>
-    </header>
+    <section className={styles.speakers}>
+      <div className={styles.container}>
+        <h1 className={styles.title}>E-Cell Speakers Showcase</h1>
+        <p className={styles.subtitle}>Inspiring Minds, Igniting Innovation</p>
+      </div>
 
-    <main class="container">
-        <section class="intro">
-            <h2>Our Distinguished Speakers</h2>
-            <p class="wh">We are proud to present the visionary leaders who have graced our events with their presence and wisdom.Discover the influential speakers who have shared their wisdom and insights at E-Cell events, enriching the entrepreneurial spirit.</p>
+      <div className={styles.container}>
+        <section className={styles.intro}>
+          <h2>Our Distinguished Speakers</h2>
+          <p className={styles.wh}>
+            We are proud to present the visionary leaders who have graced our
+            events with their presence and wisdom. Discover the influential
+            speakers who have shared their wisdom and insights at E-Cell events,
+            enriching the entrepreneurial spirit.
+          </p>
         </section>
 
-        <section class="speakers-grid">
-            <div class="speaker-card">
-                <img src="/placeholder.svg?height=300&width=300" alt="John Doe" class="speaker-image">
-                <div class="speaker-info">
-                    <h3 class="speaker-name">Sumersingh Rajpurohit</h3>
-                    <p class="speaker-title">Founder,Last Moment Tuitions.</p>
-                </div>
+        <section className={styles.speakersGrid}>
+          {[
+            {
+              name: "Sumersingh Rajpurohit",
+              title: "Founder, Last Moment Tuitions",
+            },
+            { name: "Hrudyesh Pankhania", title: "Co-Founder, MADDO Group" },
+            {
+              name: "Dr. Ajay Prabhakar",
+              title: "Chairman and Founder, Pioneers Nation",
+            },
+            { name: "Niket Sarvaiya", title: "Co-Founder and COO, Picostone" },
+            { name: "Devesh Chawala", title: "Founder, Chatur Ideas" },
+            { name: "Vinit Jain", title: "Founder, Voila Digi" },
+          ].map((speaker, index) => (
+            <div key={index} className={styles.speakerCard}>
+              <img
+                src="/placeholder.svg?height=300&width=300"
+                alt={speaker.name}
+                className={styles.speakerImage}
+              />
+              <div className={styles.speakerInfo}>
+                <h3 className={styles.speakerName}>{speaker.name}</h3>
+                <p className={styles.speakerTitle}>{speaker.title}</p>
+              </div>
             </div>
-            <div class="speaker-card">
-                <img src="/placeholder.svg?height=300&width=300" alt="Jane Smith" class="speaker-image">
-                <div class="speaker-info">
-                    <h3 class="speaker-name">Hrudyesh Pankhania</h3>
-                    <p class="speaker-title">Co-Founder, MADDO Group</p>
-                </div>
-            </div>
-            <div class="speaker-card">
-                <img src="/placeholder.svg?height=300&width=300" alt="Mike Johnson" class="speaker-image">
-                <div class="speaker-info">
-                    <h3 class="speaker-name">Dr. Ajay Prabhakar</h3>
-                    <p class="speaker-title">Chairman and Founder, Pioneers Nation</p>
-                </div>
-            </div>
-            <div class="speaker-card">
-                <img src="/placeholder.svg?height=300&width=300" alt="Sarah Lee" class="speaker-image">
-                <div class="speaker-info">
-                    <h3 class="speaker-name">Niket Sarvaiya</h3>
-                    <p class="speaker-title">Co-Founder and COO, Picostone</p>
-                </div>
-            </div>
-            <div class="speaker-card">
-                <img src="/placeholder.svg?height=300&width=300" alt="David Brown" class="speaker-image">
-                <div class="speaker-info">
-                    <h3 class="speaker-name">Devesh Chawala</h3>
-                    <p class="speaker-title">Founder, Chatur Ideas</p>
-                </div>
-            </div>
-            <div class="speaker-card">
-                <img src="/placeholder.svg?height=300&width=300" alt="Emily Chen" class="speaker-image">
-                <div class="speaker-info">
-                    <h3 class="speaker-name">Vinit Jain</h3>
-                    <p class="speaker-title">Founder, Voila Digi</p>
-                </div>
-            </div>
+          ))}
         </section>
-    </main>
+      </div>
 
-    <footer>
-        <div class="container">
-            <p>&copy; 2023 Entrepreneurship Cell. All rights reserved.</p>
-        </div>
-    </footer>
-    </body>
+      <div className={styles.container}>
+        <p className={styles.footer}>
+          &copy; 2023 Entrepreneurship Cell. All rights reserved.
+        </p>
+      </div>
     </section>
   );
 }

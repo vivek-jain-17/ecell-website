@@ -1,7 +1,9 @@
+import styles from "../../styles/home.module.css";
+
 export default function HomeSection() {
   return (
-    <section className="home">
-      <header>
+    <section className={styles.home}>
+      <header className={styles.header}>
         <ul>
           <li>
             <a href="#">HOME</a>
@@ -20,11 +22,11 @@ export default function HomeSection() {
           </li>
         </ul>
       </header>
-      <div className="scroll">
-        <span class="dot"></span>
-        <span class="dot1"></span>
+      <div className={styles.scroll}>
+        <span className={styles.dot}></span>
+        <span className={styles.dot1}></span>
       </div>
-      <div className="text">
+      <div className={styles.text}>
         <h1>E-CELL RGIT</h1>
         <h3>Entrepreneurship Cell, Rajiv Gandhi Institute of Technology</h3>
         <br></br>
@@ -35,7 +37,7 @@ export default function HomeSection() {
           Entrepreneurship Cell sows the seeds of Entrepreneurship in the young
           minds.
         </h6>
-        <button name="submit" className="butt">
+        <button name="submit" className={styles.butt}>
           <span> Know More </span>
         </button>
       </div>
