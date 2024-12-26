@@ -1,4 +1,5 @@
-import SpeakerCard from "./SpeakerCard";
+import { start } from "repl";
+import Carousel from "./Carousel";
 
 export default function Speakers() {
   // const speakers = [
@@ -18,6 +19,8 @@ export default function Speakers() {
   //     image: "/placeholder.svg?height=400&width=400",
   //   },
   // ];
+  const SLIDE_COUNT = 6;
+  const SLIDES = Array.from(Array(SLIDE_COUNT).keys());
 
   return (
     <section id="speakers" className="py-12 w-full px-28 bg-white ">
@@ -31,7 +34,7 @@ export default function Speakers() {
         </p>
       </div>
       <div>
-        <SpeakerCard />
+        <Carousel slides={SLIDES} options={{ loop: true, align: "start" }} />
       </div>
     </section>
   );
