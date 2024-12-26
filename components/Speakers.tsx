@@ -1,4 +1,3 @@
-import { start } from "repl";
 import Carousel from "./Carousel";
 
 export default function Speakers() {
@@ -21,7 +20,6 @@ export default function Speakers() {
   // ];
   const SLIDE_COUNT = 6;
   const SLIDES = Array.from(Array(SLIDE_COUNT).keys());
-
   return (
     <section id="speakers" className="py-12 w-full px-28 bg-white ">
       <div className="flex gap-40 mb-20">
