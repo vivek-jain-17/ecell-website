@@ -1,12 +1,21 @@
-export default function Button({ children }: { children: string }) {
+import React from "react";
+import { ArrowUpRight } from "lucide-react";
+
+export default function Button({
+  text,
+  className,
+}: {
+  text: string;
+  className: string;
+}) {
   return (
-    <div className="w-96">
-      <button className="relative inline-flex h-9 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50">
-        <span className="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]" />
-        <span className="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-white px-3 py-1 text-sm font-medium text-white backdrop-blur-3xl">
-          {children}
-        </span>
-      </button>
-    </div>
+    <button
+      className={`flex items-center bg-blue-600 rounded-full gap-5 text-white ${className}`}
+    >
+      <p className="ml-5 mr-4 font-poppins">{text}</p>
+      <div className="bg-white h-7 w-7 p-1 rounded-full flex items-center justify-center">
+        <ArrowUpRight color="#262932" />
+      </div>
+    </button>
   );
 }

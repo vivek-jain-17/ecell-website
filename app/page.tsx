@@ -3,8 +3,9 @@ import Hero from "../components/Hero";
 import About from "../components/About";
 import Events from "../components/Events";
 import Speakers from "../components/Speakers";
-import Connect from "../components/Connect";
 import Footer from "../components/Footer";
+import Team from "@/components/Team";
+import Partners from "@/components/Partners";
 
 export default function Home() {
   return (
@@ -12,9 +13,10 @@ export default function Home() {
       <Navbar />
       <Hero />
       <About />
-      <Events />
       <Speakers />
-      <Connect />
+      <Team />
+      <Partners />
+      <Events />
       <Footer />
     </div>
   );
