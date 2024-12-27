@@ -1,0 +1,57 @@
+/* eslint-disable @next/next/no-img-element */
+import React from "react";
+
+export default function GalleryPage() {
+  return (
+    <div className="bg-black pt-20 ">
+      <div className="w-full h-64 gallery-bg mb-5 flex items-center justify-center flex-col gap-5">
+        <p className="font-poppins text-5xl font-semibold">Captured Moments</p>
+        <p className="font-poppins text-xl">
+          A closer look at what makes us unique.
+        </p>
+      </div>
+      <div className="columns-3 px-4 [&>img:not(:first-child)]:mt-5 pb-5">
+        <img
+          className="h-auto max-w-full rounded-lg"
+          src="https://flowbite.s3.amazonaws.com/docs/gallery/masonry/image.jpg"
+          alt=""
+        />
+        <img
+          className="h-auto max-w-full rounded-lg"
+          src="https://flowbite.s3.amazonaws.com/docs/gallery/masonry/image-1.jpg"
+          alt=""
+        />
+        <img
+          className="h-auto max-w-full rounded-lg"
+          src="https://flowbite.s3.amazonaws.com/docs/gallery/masonry/image-2.jpg"
+          alt=""
+        />
+        <img
+          className="h-auto max-w-full rounded-lg"
+          src="https://flowbite.s3.amazonaws.com/docs/gallery/masonry/image-3.jpg"
+          alt=""
+        />
+        <img
+          className="h-auto max-w-full rounded-lg"
+          src="https://flowbite.s3.amazonaws.com/docs/gallery/masonry/image-4.jpg"
+          alt=""
+        />
+        <img
+          className="h-auto max-w-full rounded-lg"
+          src="https://flowbite.s3.amazonaws.com/docs/gallery/masonry/image-5.jpg"
+          alt=""
+        />
+        <img
+          className="h-auto max-w-full rounded-lg"
+          src="https://flowbite.s3.amazonaws.com/docs/gallery/masonry/image-6.jpg"
+          alt=""
+        />
+        <img
+          className="h-auto max-w-full rounded-lg"
+          src="https://flowbite.s3.amazonaws.com/docs/gallery/masonry/image-4.jpg"
+          alt=""
+        />
+      </div>
+    </div>
+  );
+}

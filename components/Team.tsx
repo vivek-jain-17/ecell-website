@@ -17,9 +17,9 @@ export default function Team() {
           </div>
 
           <div className="">
-            <h2 className="font-poppins text-4xl font-bold mb-10">
+            <p className="font-poppins text-4xl font-bold mb-10">
               Meet Our Teams
-            </h2>
+            </p>
             <p className="font-poppins text-xl text-justify mb-16 text-zinc-400">
               Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus
               quis dolor elementum, finibus lectus in, iaculis ante. Fusce arcu

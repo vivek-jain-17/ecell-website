@@ -1,11 +1,8 @@
 export default function About() {
   return (
-    <section
-      id="about"
-      className="py-12 flex w-full flex-col bg-white items-center "
-    >
+    <section id="about" className="py-12 flex w-full flex-col items-center ">
       <p className="font-poppins text-2xl font-bold mb-5">About us</p>
-      <p className=" font-nunito text-3xl font-bold">
+      <p className=" font-nunito text-5xl font-bold">
         It’s not about ideas. It’s about making ideas happen.
       </p>
       <div className="flex w-full px-28 gap-10 mt-10">
