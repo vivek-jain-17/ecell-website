@@ -17,7 +17,7 @@ export default function Navbar() {
             About
           </Link>
           <Link
-            href="#events"
+            href="/events"
             className="border-transparent text-white font-poppins hover:text-blue-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium"
           >
             Events

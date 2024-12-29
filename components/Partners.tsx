@@ -1,5 +1,6 @@
 import React from "react";
 import Button from "./Button";
+import LogoMarquee from "./Marquee";
 
 export default function Partners() {
   return (
@@ -15,6 +16,10 @@ export default function Partners() {
           </p>
           <Button text="Partner?" className="text-lg p-2" />
         </div>
+      </div>
+      <div className="w-full mb-8">
+        <LogoMarquee />
+        <LogoMarquee direction="right" />
       </div>
     </section>
   );

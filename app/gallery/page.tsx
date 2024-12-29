@@ -6,7 +6,7 @@ export default function GalleryPage() {
     <div className="bg-black pt-20 ">
       <div className="w-full h-64 gallery-bg mb-5 flex items-center justify-center flex-col gap-5">
         <p className="font-poppins text-5xl font-semibold">Captured Moments</p>
-        <p className="font-poppins text-xl">
+        <p className="font-poppins text-xl text-slate-300">
           A closer look at what makes us unique.
         </p>
       </div>
