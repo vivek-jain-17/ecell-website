@@ -17,7 +17,7 @@ export default function LogoMarquee({
       className="mb-5"
       direction={direction}
       gradient
-      gradientColor="hsl(230, 31%, 18%)"
+      gradientColor="hsl(0, 0%, 12%)"
       pauseOnHover
     >
       <Logo />

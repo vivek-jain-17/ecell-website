@@ -1,10 +1,15 @@
 import { Instagram, Linkedin } from "lucide-react";
 import Link from "next/link";
+import Star from "./Star";
 
 export default function Footer() {
   return (
     <footer className="w-full">
-      <div className="w-3/5 h-[1px] ml-32 bg-white" />
+      <div className="flex items-center ml-28 gap-3">
+        <Star width={75} rotate={105} />
+        <div className="w-3/5 h-[1px] bg-white" />
+        <Star width={75} />
+      </div>
       <div className="flex mx-28 py-10 gap-56">
         <div className="flex flex-col gap-2">
           <p className="text-4xl">LOGO</p>

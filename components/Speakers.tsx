@@ -18,7 +18,7 @@ export default function Speakers() {
   //     image: "/placeholder.svg?height=400&width=400",
   //   },
   // ];
-  const SLIDE_COUNT = 6;
+  const SLIDE_COUNT = 10;
   const SLIDES = Array.from(Array(SLIDE_COUNT).keys());
   return (
     <section id="speakers" className="py-12 w-full px-28">

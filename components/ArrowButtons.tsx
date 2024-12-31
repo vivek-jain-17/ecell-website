@@ -52,22 +52,26 @@ export const usePrevNextButtons = (
 
 type PropType = ComponentPropsWithRef<"button">;
 
-export const PrevButton: React.FC<PropType> = () => {
+export const PrevButton: React.FC<PropType> = (props) => {
+  const { children, ...restProps } = props;
   return (
     <button
-      className="embla__button embla__button--prev hover:bg-[#3059fd] hover:border-[#3059fd] border border-white pr-1"
+      className="embla__button embla__button--prev hover:bg-[#3059fd] hover:border-[#3059fd] border-2 border-slate-400 pr-1"
       type="button"
+      {...restProps}
     >
       <ArrowLeft color="white" className="ml-1" />
     </button>
   );
 };
 
-export const NextButton: React.FC<PropType> = () => {
+export const NextButton: React.FC<PropType> = (props) => {
+  const { children, ...restProps } = props;
   return (
     <button
-      className="embla__button embla__button--next hover:bg-[#3059fd] hover:border-[#3059fd] border border-white pl-1"
+      className="embla__button embla__button--next hover:bg-[#3059fd] hover:border-[#3059fd] border-2 border-slate-400 pl-1"
       type="button"
+      {...restProps}
     >
       <ArrowRight color="white" className="mr-1" />
     </button>

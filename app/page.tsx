@@ -4,6 +4,7 @@ import Speakers from "../components/Speakers";
 import Footer from "../components/Footer";
 import Team from "@/components/Team";
 import Partners from "@/components/Partners";
+import Testimonials from "@/components/Testimonial";
 
 export default function Home() {
   return (
@@ -13,6 +14,7 @@ export default function Home() {
       <Speakers />
       <Team />
       <Partners />
+      <Testimonials />
       <Footer />
     </div>
   );

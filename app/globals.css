@@ -137,7 +137,14 @@ p {
 }
 
 .page-gradient {
-  background: linear-gradient(to bottom, #1f1f1f, #213277, #1f1f1f, #202a56);
+  background: linear-gradient(
+    to bottom,
+    #1f1f1f,
+    #213277,
+    #1f1f1f,
+    #1f1f1f,
+    #202a56
+  );
 }
 
 .gallery-bg {
