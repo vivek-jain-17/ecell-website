@@ -2,7 +2,7 @@ import Star from "./Star";
 
 export default function About() {
   return (
-    <section id="about" className="py-12 flex w-full flex-col items-center ">
+    <section id="about" className=" py-12 flex w-full flex-col items-center ">
       <p className="font-poppins text-2xl font-bold mb-5">About us</p>
       <p className="flex gap-2 font-nunito text-5xl font-bold items-center">
         <Star width={75} />

@@ -11,8 +11,11 @@ export default function Home() {
     <div className="min-h-screen w-full items-center pt-24 page-gradient">
       <Hero />
       <About />
+
       <Speakers />
+
       <Team />
+
       <Partners />
       <Testimonials />
       <Footer />

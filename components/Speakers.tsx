@@ -21,7 +21,7 @@ export default function Speakers() {
   const SLIDE_COUNT = 10;
   const SLIDES = Array.from(Array(SLIDE_COUNT).keys());
   return (
-    <section id="speakers" className="py-12 w-full px-28">
+    <section id="speakers" className=" py-12 w-full px-28">
       <div className="flex gap-40 mb-20">
         <p className="font-poppins text-5xl font-semibold">
           Our Inspirational Speakers

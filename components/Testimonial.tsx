@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import TestimonialCard from "./TestimonialCard";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Star from "./Star";
+import { AnimatePresence, motion } from "motion/react";
 
 export default function Testimonials() {
   const testimonials = [
@@ -61,6 +62,32 @@ export default function Testimonials() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const getPrevIndex = () =>
     (currentIndex - 1 + testimonials.length) % testimonials.length;
+  const getNextIndex = () => (currentIndex + 1) % testimonials.length;
+
+  const fadeAnimation = {
+    initial: { opacity: 0 },
+    animate: { opacity: 1 },
+    exit: { opacity: 0 },
+    transition: {
+      duration: 1.45,
+      ease: "easeInOut", // Add easing
+    },
+  };
+
+  const TestimonialInfo = ({
+    name,
+    title,
+  }: {
+    name: string;
+    title: string;
+  }) => (
+    <AnimatePresence mode="wait">
+      <motion.div key={name} {...fadeAnimation} className="flex flex-col">
+        <p className="italic text-lg font-bold text-black">- {name}</p>
+        <p className="text-xs text-black">{title}</p>
+      </motion.div>
+    </AnimatePresence>
+  );
 
   return (
     <section>
@@ -83,12 +110,10 @@ export default function Testimonials() {
           </button>
 
           <div className="w-full bg-slate-200 rounded-r-lg h-48 pl-10 pr-32 flex flex-col justify-end pb-5">
-            <p className="italic text-lg font-bold text-black">
-              - {testimonials[getPrevIndex()].name}
-            </p>
-            <p className="text-xs text-black">
-              {testimonials[getPrevIndex()].title}
-            </p>
+            <TestimonialInfo
+              name={testimonials[getPrevIndex()].name}
+              title={testimonials[getPrevIndex()].title}
+            />
           </div>
         </div>
 
@@ -97,13 +122,11 @@ export default function Testimonials() {
         </div>
 
         <div className="w-[23%] flex flex-col justify-between items-start gap-16">
-          <div className="w-full bg-slate-200 rounded-l-lg h-48 pl-10 pr-32 flex flex-col justify-end pb-5">
-            <p className="italic text-lg font-bold text-black">
-              - {testimonials[getPrevIndex()].name}
-            </p>
-            <p className="text-xs text-black">
-              {testimonials[getPrevIndex()].title}
-            </p>
+          <div className="w-full bg-slate-200 rounded-r-lg h-48 pl-10 pr-32 flex flex-col justify-end pb-5">
+            <TestimonialInfo
+              name={testimonials[getNextIndex()].name}
+              title={testimonials[getNextIndex()].title}
+            />
           </div>
           <button
             className="w-16 h-16 rounded-full border-2 flex justify-center items-center border-slate-300 hover:bg-[#3059fd] hover:border-[#3059fd]"
