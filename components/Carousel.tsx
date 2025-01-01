@@ -26,7 +26,7 @@ const EmblaCarousel: React.FC<PropType> = (props) => {
         <div className="embla__container backface-hidden">
           {slides.map((index) => (
             <div className="embla__slide" key={index}>
-              <SpeakerCard />
+              <SpeakerCard text={index} />
             </div>
           ))}
         </div>
