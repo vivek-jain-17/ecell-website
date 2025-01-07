@@ -27,8 +27,7 @@ export default function Speakers() {
           Our Inspirational Speakers
         </p>
         <p className="font-poppins text-xl text-justify">
-          Vulputate molestie molestie amet leo blandit accumsan. Sapien sed amet
-          tellus purus sit odio eget.
+          Empowering Minds, Igniting Futures: Meet the Voices that Inspire!
         </p>
       </div>
       <div>

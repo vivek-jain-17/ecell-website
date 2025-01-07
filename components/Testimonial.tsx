@@ -97,7 +97,7 @@ export default function Testimonials() {
           Hear What Others Say!
         </p>
         <p className="text-xl font-poppins text-slate-300">
-          Vulputate molestie molestie amet leo blandit
+          "Voices of Impact: Real Stories, Real Success!"
         </p>
       </div>
       <div className="w-full flex justify-between gap-16 mb-20">

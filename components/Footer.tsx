@@ -13,20 +13,34 @@ export default function Footer() {
       <div className="flex mx-28 py-10 gap-56">
         <div className="flex flex-col gap-2">
           <p className="text-4xl">LOGO</p>
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. </p>
+          <p className="font-poppins">
+            "Empowering Ideas, Building Futures - Together!"
+          </p>
         </div>
         <div className="flex flex-col gap-4">
-          <p>Pages</p>
-          <Link className="text-slate-400 hover:text-white" href="/">
+          <p className="font-poppins">Pages</p>
+          <Link
+            className="text-slate-400 hover:text-white font-poppins"
+            href="/"
+          >
             Home
           </Link>
-          <Link className="text-slate-400 hover:text-white" href="/">
+          <Link
+            className="text-slate-400 hover:text-white font-poppins"
+            href="/"
+          >
             About
           </Link>
-          <Link className="text-slate-400 hover:text-white" href="/">
+          <Link
+            className="text-slate-400 hover:text-white font-poppins"
+            href="/"
+          >
             Events
           </Link>
-          <Link className="text-slate-400 hover:text-white" href="/">
+          <Link
+            className="text-slate-400 hover:text-white font-poppins"
+            href="/"
+          >
             Gallery
           </Link>
         </div>

@@ -9,13 +9,26 @@ export default function About() {
         It’s not about ideas. It’s about making ideas happen.
         <Star width={75} rotate={110} />
       </p>
-      <div className="flex w-full px-28 gap-10 mt-8">
-        <div className="h-96 w-1/3 bg-gray-300 rounded-sm " />
-        <p className="w-2/3 text-justify mt-10 font-poppins text-xl">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus
-          quis dolor elementum, finibus lectus in, iaculis ante. Fusce arcu
-          ante, faucibus sit amet commodo sit amet, tempor at erat. Nunc mollis
-          quam venenatis egestas hendrerit. Nullam
+      <div className="flex w-full px-28 gap-10 mt-2">
+        <p className="w-full text-justify mt-10 font-poppins text-xl">
+          The Entrepreneurial Committee of RGIT College is a shining example of
+          innovation, leadership, and opportunity, supporting a lively community
+          for aspiring entrepreneurs and professionals. With a strong record of
+          putting together excellent events, this committee has become very
+          important in shaping the future for its students. Among these events
+          are SAKSHAM'23, an exceptional event where developing entrepreneurs
+          could share their new ideas and talk with industry leaders to gain
+          valuable understanding. Following this was the CAREER CATALYST where
+          the students were given all the resources needed to confidently and
+          skillfully enter the competitive job market. The committee organizes
+          its main event, IDEATHON'24, this event promises to be transformative,
+          bringing creative thinkers together to develop ideas and innovate. It
+          has also collaborated with respected sponsors like ATLAS SkillTech
+          University, Coding Ninjas, and CNBC-TV18 to create strong partnerships
+          that improve and encourage an entrepreneurial mindset. Through these
+          activities, the Entrepreneurial Committee at RGIT is not just
+          organizing events; it is planting the seeds for future leaders,
+          visionaries, and those who create change.
         </p>
       </div>
     </section>

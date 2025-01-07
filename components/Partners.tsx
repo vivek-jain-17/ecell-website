@@ -11,8 +11,7 @@ export default function Partners() {
         </p>
         <div>
           <p className="font-poppins text-xl text-justify mb-5 text-slate-300">
-            Vulputate molestie molestie amet leo blandit accumsan. Sapien sed
-            amet tellus purus sit odio eget.
+            "Stronger Together: Meet the Partners Driving Innovation Forward!"
           </p>
           <Button text="Partner?" className="text-lg p-2" />
         </div>

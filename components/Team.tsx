@@ -21,9 +21,8 @@ export default function Team() {
               Meet Our Teams
             </p>
             <p className="font-poppins text-xl text-justify mb-16 text-zinc-400">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus
-              quis dolor elementum, finibus lectus in, iaculis ante. Fusce arcu
-              ante.
+              "Meet the Visionaries Behind the Innovation: Where Ideas
+              Turn into Action!"
             </p>
             <Button text="Explore More" className="text-lg p-2" />
           </div>
