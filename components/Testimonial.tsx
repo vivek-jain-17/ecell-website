@@ -22,41 +22,6 @@ export default function Testimonials() {
       title: "Graphic Designer",
       text: "As a designer, I’ve worked with many collaborators, but this experience stood out. Their innovative approach and professionalism left a lasting impression.",
     },
-    {
-      name: "Ethan Martinez",
-      title: "Software Developer",
-      text: "Their solutions are both effective and intuitive. They transformed our workflow, making it more streamlined and efficient. Would love to work with them again!",
-    },
-    {
-      name: "Mia Johnson",
-      title: "HR Manager",
-      text: "They made the whole process so easy for us. From planning to execution, everything was smooth. The results spoke for themselves—an excellent job!",
-    },
-    {
-      name: "Oliver Brown",
-      title: "Business Consultant",
-      text: "A fantastic experience from start to finish. Their expertise helped us identify and solve key challenges in our business. Highly recommended!",
-    },
-    {
-      name: "Ava Wilson",
-      title: "Content Creator",
-      text: "Their support helped elevate my content strategy. I was impressed by their creativity and ability to bring fresh ideas to the table.",
-    },
-    {
-      name: "Noah Lee",
-      title: "Digital Marketer",
-      text: "They delivered beyond expectations. The strategies they implemented resulted in a significant boost in our online engagement. Truly commendable!",
-    },
-    {
-      name: "Emma Thomas",
-      title: "Project Manager",
-      text: "I appreciated their collaborative approach and deep understanding of project management. Their contribution had a tangible impact on our project's success.",
-    },
-    {
-      name: "James Walker",
-      title: "Data Scientist",
-      text: "Innovative, reliable, and professional. Their insights were incredibly valuable, helping us make data-driven decisions with confidence.",
-    },
   ];
 
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -68,19 +33,10 @@ export default function Testimonials() {
     initial: { opacity: 0 },
     animate: { opacity: 1 },
     exit: { opacity: 0 },
-    transition: {
-      duration: 1.45,
-      ease: "easeInOut", // Add easing
-    },
+    transition: { duration: 1.45, ease: "easeInOut" },
   };
 
-  const TestimonialInfo = ({
-    name,
-    title,
-  }: {
-    name: string;
-    title: string;
-  }) => (
+  const TestimonialInfo = ({ name, title }: { name: string; title: string }) => (
     <AnimatePresence mode="wait">
       <motion.div key={name} {...fadeAnimation} className="flex flex-col">
         <p className="italic text-lg font-bold text-black">- {name}</p>
@@ -90,49 +46,44 @@ export default function Testimonials() {
   );
 
   return (
-    <section>
-      <div className="flex justify-between mx-28 mb-16">
-        <p className="font-poppins flex text-5xl font-semibold w-2/5 it gap-20 ">
-          <Star width={100} rotate={270} />
+    <section className="px-6 md:px-28 py-12">
+      <div className="flex flex-col md:flex-row justify-between items-center md:items-start mb-12">
+        <p className="font-poppins text-3xl md:text-5xl font-semibold flex items-center gap-4 md:gap-10">
+          <Star width={70} rotate={270} />
           Hear What Others Say!
         </p>
-        <p className="text-xl font-poppins text-slate-300">
+        <p className="text-lg md:text-xl font-poppins text-slate-300 text-center md:text-left mt-4 md:mt-0">
           "Voices of Impact: Real Stories, Real Success!"
         </p>
       </div>
-      <div className="w-full flex justify-between gap-16 mb-20">
-        <div className="w-[23%] flex flex-col justify-between items-end">
+
+      <div className="flex flex-col md:flex-row items-center md:items-stretch justify-between gap-10">
+        {/* Left Section */}
+        <div className="w-full md:w-1/4 flex flex-col items-center md:items-end">
           <button
-            className="w-16 h-16 rounded-full border-2 flex justify-center items-center border-slate-300 hover:bg-[#3059fd] hover:border-[#3059fd]"
+            className="w-12 h-12 md:w-16 md:h-16 rounded-full border-2 flex justify-center items-center border-slate-300 hover:bg-[#3059fd] hover:border-[#3059fd]"
             onClick={() => setCurrentIndex(getPrevIndex())}
           >
             <ArrowLeft color="white" />
           </button>
-
-          <div className="w-full bg-slate-200 rounded-r-lg h-48 pl-10 pr-32 flex flex-col justify-end pb-5">
-            <TestimonialInfo
-              name={testimonials[getPrevIndex()].name}
-              title={testimonials[getPrevIndex()].title}
-            />
+          <div className="w-full bg-slate-200 rounded-lg md:rounded-r-lg h-36 md:h-48 px-6 flex flex-col justify-end py-4 mt-6">
+            <TestimonialInfo name={testimonials[getPrevIndex()].name} title={testimonials[getPrevIndex()].title} />
           </div>
         </div>
 
-        <div className="w-1/2">
+        {/* Main Testimonial */}
+        <div className="w-full md:w-1/2">
           <TestimonialCard data={testimonials[currentIndex]} />
         </div>
 
-        <div className="w-[23%] flex flex-col justify-between items-start gap-16">
-          <div className="w-full bg-slate-200 rounded-r-lg h-48 pl-10 pr-32 flex flex-col justify-end pb-5">
-            <TestimonialInfo
-              name={testimonials[getNextIndex()].name}
-              title={testimonials[getNextIndex()].title}
-            />
+        {/* Right Section */}
+        <div className="w-full md:w-1/4 flex flex-col items-center md:items-start">
+          <div className="w-full bg-slate-200 rounded-lg md:rounded-r-lg h-36 md:h-48 px-6 flex flex-col justify-end py-4">
+            <TestimonialInfo name={testimonials[getNextIndex()].name} title={testimonials[getNextIndex()].title} />
           </div>
           <button
-            className="w-16 h-16 rounded-full border-2 flex justify-center items-center border-slate-300 hover:bg-[#3059fd] hover:border-[#3059fd]"
-            onClick={() =>
-              setCurrentIndex((prev) => (prev + 1) % testimonials.length)
-            }
+            className="w-12 h-12 md:w-16 md:h-16 rounded-full border-2 flex justify-center items-center border-slate-300 hover:bg-[#3059fd] hover:border-[#3059fd] mt-6"
+            onClick={() => setCurrentIndex(getNextIndex())}
           >
             <ArrowRight color="white" />
           </button>

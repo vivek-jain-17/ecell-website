@@ -1,25 +1,48 @@
 "use client";
 import { useState } from "react";
+import { db } from "../firebaseConfig";
+import { collection, addDoc } from "firebase/firestore";
 
 interface InputSet {
   id: number;
   name: string;
   position: string;
   photo: string;
+  year: string;
+}
+
+async function addDataToFirestore(data: InputSet[]) {
+  try {
+    const promises = data.map((entry) =>
+      addDoc(collection(db, "messages"), {
+        name: entry.name,
+        position: entry.position,
+        photo: entry.photo,
+        year: entry.year,
+      })
+    );
+    await Promise.all(promises);
+    console.log("Documents successfully added");
+    return true;
+  } catch (error) {
+    console.error("Error adding documents: ", error);
+    return false;
+  }
 }
 
 export default function Admin() {
   const [inputSets, setInputSets] = useState<InputSet[]>([
-    { id: 1, name: "", position: "", photo: "" },
+    { id: 1, name: "", position: "", photo: "", year: "" },
   ]);
 
   const addMoreInputs = () => {
-    const newId = inputSets[inputSets.length - 1].id + 1;
+    const newId = inputSets[inputSets.length - 1]?.id + 1 || 1;
     setInputSets([
       ...inputSets,
-      { id: newId, name: "", position: "", photo: "" },
+      { id: newId, name: "", position: "", photo: "", year: "" },
     ]);
   };
+
   const handleInputChange = (
     id: number,
     field: keyof InputSet,
@@ -30,8 +53,17 @@ export default function Admin() {
     );
   };
 
-  const handleSubmit = () => {
-    console.log("Submitted Data:", inputSets);
+  const handleSubmit = async () => {
+    if (inputSets.some((set) => !set.name || !set.position || !set.year)) {
+      alert("Please fill in all required fields.");
+      return;
+    }
+
+    if (await addDataToFirestore(inputSets)) {
+      alert("Data submitted successfully!");
+    } else {
+      alert("Failed to submit data.");
+    }
   };
 
   return (
@@ -42,31 +74,44 @@ export default function Admin() {
         </h2>
         {inputSets.map((set) => (
           <div key={set.id}>
-            <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+            <label className="block mb-2 text-sm font-medium text-gray-900">
               Name
             </label>
             <input
               type="text"
-              onChange={(e) =>
-                handleInputChange(set.id, "name", e.target.value)
-              }
-              className="bg-gray-50 mb-4 border border-gray-300 text-gray-900 text-sm rounded-sm focus:ring-blue-500 focus:border-blue-500 block w-full pl-4 p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+              value={set.name}
+              onChange={(e) => handleInputChange(set.id, "name", e.target.value)}
+              className="bg-gray-50 mb-4 border border-gray-300 text-gray-900 text-sm rounded-sm focus:ring-blue-500 focus:border-blue-500 block w-full pl-4 p-2.5"
               placeholder="John..."
               required
             />
 
-            <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+            <label className="block mb-2 text-sm font-medium text-gray-900">
               Position Name
             </label>
             <input
               type="text"
+              value={set.position}
               onChange={(e) =>
                 handleInputChange(set.id, "position", e.target.value)
               }
-              className="bg-gray-50 border mb-4 border-gray-300 text-gray-900 text-sm rounded-sm focus:ring-blue-500 focus:border-blue-500 block w-full pl-4 p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+              className="bg-gray-50 border mb-4 border-gray-300 text-gray-900 text-sm rounded-sm focus:ring-blue-500 focus:border-blue-500 block w-full pl-4 p-2.5"
               placeholder="Web Manager..."
               required
             />
+
+            <label className="block mb-2 text-sm font-medium text-gray-900">
+              Year
+            </label>
+            <input
+              type="text"
+              value={set.year}
+              onChange={(e) => handleInputChange(set.id, "year", e.target.value)}
+              className="bg-gray-50 border mb-4 border-gray-300 text-gray-900 text-sm rounded-sm focus:ring-blue-500 focus:border-blue-500 block w-full pl-4 p-2.5"
+              placeholder="2025..."
+              required
+            />
+
             <label>
               <input
                 type="file"
@@ -78,14 +123,7 @@ export default function Admin() {
                     e.target.files?.[0]?.name || ""
                   )
                 }
-                className="text-sm text-grey-500
-            file:mr-5 file:py-2 file:px-6
-            file:rounded-sm file:border-0
-            file:text-sm file:font-medium
-            file:bg-blue-50 file:text-blue-700
-            hover:file:cursor-pointer hover:file:bg-amber-50
-            hover:file:text-amber-700
-          "
+                className="text-sm file:mr-5 file:py-2 file:px-6 file:rounded-sm file:border-0 file:text-sm file:font-medium file:bg-blue-50 file:text-blue-700 hover:file:cursor-pointer hover:file:bg-amber-50 hover:file:text-amber-700"
               />
             </label>
           </div>

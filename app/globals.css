@@ -179,3 +179,11 @@ p {
   display: inline-flex;
   will-change: transform;
 }
+html{
+  scroll-behavior: smooth;
+
+}
+
+html, body {
+  overflow-x: hidden;
+}
