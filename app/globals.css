@@ -148,6 +148,10 @@ p {
   );
 }
 
+.team-gradient {
+  background: linear-gradient(to bottom, #1f1f1f 25%, #213277);
+}
+
 .gallery-bg {
   background-image: url("/images/gallery-bg.jpg");
   background-size: cover;
@@ -179,11 +183,11 @@ p {
   display: inline-flex;
   will-change: transform;
 }
-html{
+html {
   scroll-behavior: smooth;
-
 }
 
-html, body {
+html,
+body {
   overflow-x: hidden;
 }

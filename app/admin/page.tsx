@@ -1,148 +1,124 @@
 "use client";
-import { useState } from "react";
-import { db } from "../firebaseConfig";
-import { collection, addDoc } from "firebase/firestore";
+import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { signInWithEmailAndPassword, onAuthStateChanged } from "firebase/auth";
+import { auth } from "@/lib/firebaseConfig";
 
-interface InputSet {
-  id: number;
-  name: string;
-  position: string;
-  photo: string;
-  year: string;
-}
+export default function Login() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [user, setUser] = useState<any>(null);
+  const router = useRouter();
 
-async function addDataToFirestore(data: InputSet[]) {
-  try {
-    const promises = data.map((entry) =>
-      addDoc(collection(db, "messages"), {
-        name: entry.name,
-        position: entry.position,
-        photo: entry.photo,
-        year: entry.year,
-      })
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+    });
+
+    return () => unsubscribe();
+  }, []);
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      router.push("/admin/upload");
+    } catch (err: any) {
+      setError(err.message);
+    }
+  };
+
+  const handleLogout = async () => {
+    try {
+      await auth.signOut();
+      setUser(null);
+    } catch (err: any) {
+      console.error("Error signing out:", err);
+    }
+  };
+
+  if (user) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100">
+        <div className="w-full max-w-md p-8 space-y-6 bg-white rounded-sm shadow-lg">
+          <h1 className="text-2xl font-bold text-center">
+            Welcome, {user.email}
+          </h1>
+          <div className="flex flex-col space-y-4">
+            <button
+              onClick={() => router.push("/admin/team")}
+              className="w-full px-4 py-2 text-white bg-blue-600 rounded-md hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+            >
+              Go to Team upload Page
+            </button>
+            <button
+              onClick={() => router.push("/admin/gallery")}
+              className="w-full px-4 py-2 text-white bg-blue-600 rounded-md hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+            >
+              Go to Gallery upload Page
+            </button>
+            <button
+              onClick={() => router.push("/admin/speakers")}
+              className="w-full px-4 py-2 text-white bg-blue-600 rounded-md hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+            >
+              Go to Speakers upload Page
+            </button>
+            <button
+              onClick={() => router.push("/admin/events")}
+              className="w-full px-4 py-2 text-white bg-blue-600 rounded-md hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+            >
+              Go to Events upload Page
+            </button>
+            <button
+              onClick={handleLogout}
+              className="w-full px-4 py-2 text-white bg-red-600 rounded-md hover:bg-red-700 focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
+            >
+              Logout
+            </button>
+          </div>
+        </div>
+      </div>
     );
-    await Promise.all(promises);
-    console.log("Documents successfully added");
-    return true;
-  } catch (error) {
-    console.error("Error adding documents: ", error);
-    return false;
   }
-}
-
-export default function Admin() {
-  const [inputSets, setInputSets] = useState<InputSet[]>([
-    { id: 1, name: "", position: "", photo: "", year: "" },
-  ]);
-
-  const addMoreInputs = () => {
-    const newId = inputSets[inputSets.length - 1]?.id + 1 || 1;
-    setInputSets([
-      ...inputSets,
-      { id: newId, name: "", position: "", photo: "", year: "" },
-    ]);
-  };
-
-  const handleInputChange = (
-    id: number,
-    field: keyof InputSet,
-    value: string
-  ) => {
-    setInputSets((prevSets) =>
-      prevSets.map((set) => (set.id === id ? { ...set, [field]: value } : set))
-    );
-  };
-
-  const handleSubmit = async () => {
-    if (inputSets.some((set) => !set.name || !set.position || !set.year)) {
-      alert("Please fill in all required fields.");
-      return;
-    }
-
-    if (await addDataToFirestore(inputSets)) {
-      alert("Data submitted successfully!");
-    } else {
-      alert("Failed to submit data.");
-    }
-  };
 
   return (
-    <div className="min-h-screen w-full flex flex-col items-center justify-center py-10 bg-gray-100">
-      <div className="w-1/2 space-y-6 border-[1px] bg-white border-gray-300 rounded-sm p-8 shadow-lg">
-        <h2 className="text-2xl font-semibold mb-12 text-center">
-          Add New Members
-        </h2>
-        {inputSets.map((set) => (
-          <div key={set.id}>
-            <label className="block mb-2 text-sm font-medium text-gray-900">
-              Name
+    <div className="flex items-center justify-center min-h-screen bg-gray-100">
+      <div className="w-full max-w-md p-8 space-y-6 bg-white rounded-sm shadow-lg">
+        <h1 className="text-2xl font-bold text-center">Login</h1>
+        <form onSubmit={handleLogin} className="space-y-6">
+          <div>
+            <label className="block text-sm font-medium text-gray-700">
+              Email:
             </label>
             <input
-              type="text"
-              value={set.name}
-              onChange={(e) => handleInputChange(set.id, "name", e.target.value)}
-              className="bg-gray-50 mb-4 border border-gray-300 text-gray-900 text-sm rounded-sm focus:ring-blue-500 focus:border-blue-500 block w-full pl-4 p-2.5"
-              placeholder="John..."
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               required
+              className="w-full px-3 py-2 mt-1 border rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
             />
-
-            <label className="block mb-2 text-sm font-medium text-gray-900">
-              Position Name
-            </label>
-            <input
-              type="text"
-              value={set.position}
-              onChange={(e) =>
-                handleInputChange(set.id, "position", e.target.value)
-              }
-              className="bg-gray-50 border mb-4 border-gray-300 text-gray-900 text-sm rounded-sm focus:ring-blue-500 focus:border-blue-500 block w-full pl-4 p-2.5"
-              placeholder="Web Manager..."
-              required
-            />
-
-            <label className="block mb-2 text-sm font-medium text-gray-900">
-              Year
-            </label>
-            <input
-              type="text"
-              value={set.year}
-              onChange={(e) => handleInputChange(set.id, "year", e.target.value)}
-              className="bg-gray-50 border mb-4 border-gray-300 text-gray-900 text-sm rounded-sm focus:ring-blue-500 focus:border-blue-500 block w-full pl-4 p-2.5"
-              placeholder="2025..."
-              required
-            />
-
-            <label>
-              <input
-                type="file"
-                accept="image/*"
-                onChange={(e) =>
-                  handleInputChange(
-                    set.id,
-                    "photo",
-                    e.target.files?.[0]?.name || ""
-                  )
-                }
-                className="text-sm file:mr-5 file:py-2 file:px-6 file:rounded-sm file:border-0 file:text-sm file:font-medium file:bg-blue-50 file:text-blue-700 hover:file:cursor-pointer hover:file:bg-amber-50 hover:file:text-amber-700"
-              />
-            </label>
           </div>
-        ))}
-
-        <div className="flex gap-4">
+          <div>
+            <label className="block text-sm font-medium text-gray-700">
+              Password:
+            </label>
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              className="w-full px-3 py-2 mt-1 border rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
+            />
+          </div>
+          {error && <p className="text-sm text-red-600">{error}</p>}
           <button
-            onClick={addMoreInputs}
-            className="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 transition-colors"
+            type="submit"
+            className="w-full px-4 py-2 text-white bg-indigo-600 rounded-md hover:bg-indigo-700 focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
           >
-            + Add More
+            Login
           </button>
-          <button
-            onClick={handleSubmit}
-            className="bg-green-500 text-white px-4 py-2 rounded-md hover:bg-green-600 transition-colors"
-          >
-            Submit
-          </button>
-        </div>
+        </form>
       </div>
     </div>
   );
